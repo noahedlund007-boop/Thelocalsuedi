@@ -197,7 +197,7 @@ def page(fn, title, desc, body, home=False, cls="", person=False):
 <link rel="alternate" hreflang="en" href="{SITE_URL}/en/{fn}.html"><link rel="alternate" hreflang="sv" href="{SITE_URL}/sv/{fn}.html"><link rel="alternate" hreflang="x-default" href="{SITE_URL}/index.html">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE}"><meta property="og:locale" content="{L("en_GB","sv_SE")}"><meta property="og:image" content="{SITE_URL}/assets/images/og/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<<meta name="theme-color" content="#ffffff">{FAV.format(p=P)}<link rel="stylesheet" href="{A}css/style.css">{ld}<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "6d6eab99a2af42eea4152ebe476274b5"}}'></script></head> content="#ffffff">{FAV.format(p=P)}<link rel="stylesheet" href="{A}css/style.css">{ld}</head>
+<meta name="theme-color" content="#ffffff">{FAV.format(p=P)}<link rel="stylesheet" href="{A}css/style.css">{ld}</head>
 <body class="{cls}"><a class="skip" href="#main">{L("Skip to content","Hoppa till innehållet")}</a>{menu(fn)}
 <main id="main">{body}</main>
 <footer class="foot"><a href="mailto:{EMAIL}">{EMAIL}</a><span>Hälsingland, Sweden</span>{socials()}<span>© 2026 Noah Edlund &nbsp; <a href="privacy.html">{L("Privacy","Integritet")}</a></span></footer>
