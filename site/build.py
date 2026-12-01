@@ -190,7 +190,7 @@ def page(fn, title, desc, body, home=False, cls="", person=False):
     full = title if home else f"{title} | {SITE}"; url = f"{SITE_URL}/{LANG}/{fn}.html"; ld = ""
     if person or home:
         d = dict(PERSON); d["description"] = desc; ld = f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
-    stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if GOATCOUNTER else "")
+    stats = """<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d6eab99a2af42eea4152ebe476274b5"}'></script>"""
     html = f'''<!doctype html>
 <html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
