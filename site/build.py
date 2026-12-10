@@ -177,6 +177,7 @@ def menu(fn):
 <li class="has-sub"><button type="button" aria-expanded="false"><span>{L("Gallery","Galleri")}</span></button>
 <ul class="sub"><li><a href="work.html">{tr("Work")}</a></li><li><a href="projects.html">{tr("Personal Projects")}</a></li></ul></li>
 <li><a href="video.html"><span>Video</span></a></li>
+<li><a href="index.html#priser"><span>{L("Pricing","Priser")}</span></a></li>
 <li><a href="about.html#contact"><span>{L("Contact","Kontakt")}</span></a></li></ul>
 <p class="menu-foot"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p></div>'''
 
@@ -217,10 +218,43 @@ intro = (f'<section class="note-block"><p>{L("I’m Noah. I photograph and film 
          f'<p>{L("I work at Beaparachute and take freelance jobs: portraits, events and video for local businesses.","Jag jobbar på Beaparachute och tar frilansuppdrag: porträtt, event och video åt lokala företag.")} '
          f'<a href="about.html">{L("About me","Om mig")}</a> / <a href="video.html#documentary">{L("Watch my documentary","Se min dokumentär")}</a></p>{AVP}</section>')
 home_idx = rows([("work.html", tr("Work"), tr("Events, portraits, live music"), ""), ("projects.html", tr("Personal Projects"), tr("Life on film, street, documentary"), ""), ("video.html", "Video", tr("Events, documentary, informational"), "")])
+
+# ---- pricing on the start page ----
+NB = "\u00a0"
+PRICES = [
+ ("Portraits", "Porträtt", "Edited photos. Incl. VAT", "Redigerade bilder. Inkl. moms",
+  "For models, artists, creatives and private clients.", "Passar modeller, artister, kreatörer och privatpersoner.", "Time", "Tid",
+  [("Mini", "30 min", "30 min", "5", "1 500 kr"), ("Standard", "60 min", "60 min", "15", "2 500 kr"), ("Editorial", "90 min", "90 min", "25", "3 500 kr")]),
+ ("Events & Mingle", "Event & Mingel", "Excl. VAT", "Exkl. moms",
+  "For company events, club nights, concerts, openings and cultural events.", "Passar företagsevent, klubbkvällar, konserter, invigningar och kulturarrangemang.", "Up to", "Upp till",
+  [("Short", "1 hour", "1 timme", "20", "2 500 kr"), ("Standard", "2 hours", "2 timmar", "40", "4 000 kr"), ("Extended", "4 hours", "4 timmar", "80", "6 500 kr"), ("Heldag" if LANG == "sv" else "Full day", "8 hours", "8 timmar", "150", "10 000 kr")]),
+ ("Business & Commercial", "Företag & Kommersiellt", "Excl. VAT", "Exkl. moms",
+  "For restaurants, cafés, hotels, shops, local businesses and creative ventures.", "Passar restauranger, caféer, hotell, butiker, lokala företag och kreativa verksamheter.", "Up to", "Upp till",
+  [("Small", "1 hour", "1 timme", "15", "3 500 kr"), ("Standard", "2 hours", "2 timmar", "30", "5 500 kr"), ("Full", "4 hours", "4 timmar", "50", "8 500 kr")]),
+]
+OPTS = [("Extra edited photo", "Extra redigerad bild", "100 kr", "100 kr"), ("Extra shooting time", "Extra fotograferingstid", "1 000 kr/hour", "1 000 kr/timme"),
+        ("Express delivery within 48 hours", "Expressleverans inom 48 timmar", "+25 %", "+25 %"), ("Extra editing round", "Extra redigeringsrunda", "From 500 kr", "Från 500 kr"),
+        ("Extended commercial licence", "Utökad kommersiell licens", "By quote", "Enligt offert"), ("Travel", "Resor", "By agreement", "Enligt överenskommelse")]
+INFO = [("RAW files are not included.", "RAW-filer ingår inte."), ("Clients receive fully edited, high-resolution photos.", "Kunden får färdigredigerade bilder i hög upplösning."),
+        ("Proper usage rights are specified and included in every business assignment.", "En korrekt specificerad användningsrätt ska ingå i varje företagsuppdrag."),
+        ("All assignments can be adapted to the client’s needs.", "Alla uppdrag kan anpassas efter kundens behov."), ("Special productions are quoted separately.", "Eventuella specialproduktioner offereras separat.")]
+def _p(s): return e(s).replace(" ", NB)
+def price_group(g):
+    ten, tsv, ven, vsv, fen, fsv, hen, hsv, rws = g
+    body = "".join(f'<tr><th scope="row">{e(n)}</th><td>{e(L(a, b_))}</td><td>{c}</td><td class="pr">{_p(p)}</td></tr>' for n, a, b_, c, p in rws)
+    return (f'<div class="pg"><div><h3>{e(L(ten, tsv))}</h3><p class="vat">{e(L(ven, vsv))}</p><p class="fit">{e(L(fen, fsv))}</p></div>'
+            f'<table class="pt"><caption class="sr">{e(L(ten, tsv))}</caption><thead><tr><th scope="col">{L("Package","Paket")}</th><th scope="col">{L(hen, hsv)}</th><th scope="col">{L("Photos","Bilder")}</th><th scope="col" class="pr">{L("Price","Pris")}</th></tr></thead><tbody>{body}</tbody></table></div>')
+opt_rows = "".join(f'<tr><th scope="row">{e(L(a, b_))}</th><td class="pr">{_p(L(c, d))}</td></tr>' for a, b_, c, d in OPTS)
+info_li = "".join(f"<li>{e(L(a, b_))}</li>" for a, b_ in INFO)
+prices = (f'<section class="prices" id="priser"><h2>{L("Pricing","Prislista")}</h2>' + "".join(price_group(g) for g in PRICES)
+          + f'<div class="pg"><div><h3>{L("Add-ons","Tillval")}</h3></div><table class="pt opt"><tbody>{opt_rows}</tbody></table></div>'
+          + f'<div class="pg"><div><h3>{L("Important information","Viktig information")}</h3></div><ul class="pi">{info_li}</ul></div>'
+          + f'<a class="btn" href="mailto:{EMAIL}">{L("Send an enquiry","Skicka förfrågan")}</a></section>')
+
 page("index", L("Noah Edlund – Photographer and filmmaker in Hälsingland | thelocalsuedi.", "Noah Edlund – Fotograf och filmare i Hälsingland | thelocalsuedi."),
      L("Noah Edlund (thelocalsuedi.) is a photographer and filmmaker in Hälsingland, Sweden. Event, portrait and live music photography, documentary and video.",
        "Noah Edlund (thelocalsuedi.) är fotograf och filmare i Hälsingland. Event, porträtt, livemusik, dokumentär och video."),
-     hero + intro + f'<section class="home-index">{home_idx}</section>', home=True, cls="home")
+     hero + intro + f'<section class="home-index">{home_idx}</section>' + prices, home=True, cls="home")
 
 page("work", L("Photography: events, portraits and live music", "Fotografi: event, porträtt och livemusik"), BY,
      head(tr("Work")) + rows([(f"work-{s}.html", tr(t), "", cover(f"work/{s}", f"work/{s}/cover.jpg")) for s, t in WORK]))

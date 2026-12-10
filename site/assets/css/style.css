@@ -1,7 +1,4 @@
 /* Fonts are served from this site (assets/fonts/), not from Google. Add the woff2 files, see README. */
-@font-face{font-family:"Instrument Serif";src:url(../fonts/InstrumentSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(../fonts/InstrumentSerif-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(../fonts/InterTight-Variable.woff2) format("woff2");font-weight:300 400;font-style:normal;font-display:swap}
 :root{--bg:#fff;--ink:#0d0d0d;--mute:#6b6b6b;--grey:#e8e8e6;--serif:"Instrument Serif","Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(1.2rem,3.5vw,3rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -270,3 +267,39 @@ main{min-height:80vh}
 /* v13: start page without intro video */
 .hero{height:min(78svh,52rem);min-height:22rem}
 .hero::after{display:none}
+
+/* ---- v7: Engravers, Cooper, Microgramma ---- */
+@font-face{font-family:"Cinzel";src:url(../fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Caprasimo";src:url(../fonts/Caprasimo-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Michroma";src:url(../fonts/Michroma-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--engr:"Cinzel",serif;--serif:"Caprasimo",serif;--sans:"Michroma",sans-serif}
+html{font-synthesis:none}
+body{font-size:.78rem;letter-spacing:.01em}
+.mark,.menu-list a,.menu-list button,.rt,h1,h2,.vp-t{font-family:var(--engr);text-transform:uppercase;letter-spacing:.05em;font-weight:400}
+.mark{font-size:clamp(1.05rem,2vw,1.5rem)}
+.hero h1{font-size:clamp(2rem,7.4vw,7.5rem);letter-spacing:.04em}
+.pagehead h1{font-size:clamp(1.8rem,5.5vw,4.5rem)}
+.menu-list a,.menu-list button{font-size:clamp(1.8rem,min(7vw,9vh),4.8rem);line-height:1.1}
+.rt{font-size:clamp(1.4rem,4vw,3.2rem)}
+.vp-t{font-size:clamp(1.3rem,3.2vw,2.6rem)}
+h2{font-size:clamp(1.2rem,2.4vw,1.7rem)}
+.menu-list>li:nth-child(5){--i:4}
+/* pricing on the start page */
+.prices{padding:4rem var(--pad) 3rem}.prices>h2{margin-bottom:3rem}
+.pg{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:1.2rem clamp(2rem,6vw,5rem);padding:2rem 0 3.5rem;border-top:1px solid var(--ink)}
+.pg h3{font:400 clamp(1.05rem,2vw,1.35rem)/1.3 var(--engr);letter-spacing:.08em;text-transform:uppercase}
+.pg .vat{margin:.9rem 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pg .fit{margin:1rem 0 0;color:var(--mute);max-width:26ch}
+.pt{width:100%;border-collapse:collapse}
+.pt th,.pt td{padding:.9rem 0;border-bottom:1px solid var(--grey);text-align:left;vertical-align:baseline;font-weight:400}
+.pt thead th{padding:0 0 .7rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pt tbody th{font:400 1.15rem/1.2 var(--serif);padding-right:1rem}
+.pt td{color:var(--mute);white-space:nowrap;padding-right:1rem}
+.pt .pr{text-align:right;padding-right:0;white-space:nowrap}
+.pt td.pr{color:var(--ink);font:400 1.15rem/1.2 var(--serif)}
+.pt.opt tbody th{font:400 .9rem/1.4 var(--sans)}
+.pi{list-style:none;margin:0;padding:0}.pi li{padding:.85rem 0;border-bottom:1px solid var(--grey)}.pi li:first-child{padding-top:0}
+.prices .btn{display:inline-block;margin-top:1rem;padding:.95rem 1.6rem;border:1px solid var(--ink);text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.prices .btn:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:47.99rem){.pg{grid-template-columns:1fr}.pt td{padding-right:.6rem}.pt tbody th,.pt td.pr{font-size:1.02rem}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

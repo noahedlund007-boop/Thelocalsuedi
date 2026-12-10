@@ -3,12 +3,12 @@
 
 Work: event photography, portraits, live music photography, event films, documentary, informational and company videos, and personal projects (street photography, street portraits, life on film, documentary). Available for assignments for local businesses, events and people.
 
-- English: https://YOUR-USERNAME.github.io/YOUR-REPO/en/index.html
-- Svenska: https://YOUR-USERNAME.github.io/YOUR-REPO/sv/index.html
-- Work: https://YOUR-USERNAME.github.io/YOUR-REPO/en/work.html
-- Personal projects: https://YOUR-USERNAME.github.io/YOUR-REPO/en/projects.html
-- Video: https://YOUR-USERNAME.github.io/YOUR-REPO/en/video.html
-- About and contact: https://YOUR-USERNAME.github.io/YOUR-REPO/en/about.html
+- English: https://noahedlund007-boop.github.io/Thelocalsuedi/en/index.html
+- Svenska: https://noahedlund007-boop.github.io/Thelocalsuedi/sv/index.html
+- Work: https://noahedlund007-boop.github.io/Thelocalsuedi/en/work.html
+- Personal projects: https://noahedlund007-boop.github.io/Thelocalsuedi/en/projects.html
+- Video: https://noahedlund007-boop.github.io/Thelocalsuedi/en/video.html
+- About and contact: https://noahedlund007-boop.github.io/Thelocalsuedi/en/about.html
 - Instagram: https://www.instagram.com/thelocalsuedi/
 - YouTube: https://www.youtube.com/@thelocalsuedi
 - TikTok: https://www.tiktok.com/@thelocalsuedi
